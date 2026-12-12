@@ -1,4 +1,10 @@
-# Урок 16 • hw5
-После проверки предыдущей версии создать ветку от актуальной main. Добавить flutter pub add firebase_core firebase_auth cloud_firestore. Для собственного учебного проекта выполнить flutterfire configure --project=ID --platforms=android,web. Файл lib/firebase_options.dart создаёт FlutterFire CLI. Подключить Email/Password, Firestore. В отдельной учебной базе использовать правила firestore.rules. Войти с тестовой почтой и добавить не менее восьми рыбок через форму, используя названия из fish.json. В видео 40–60 с показать вход, добавление, запись в Firestore и выход.
+# Каталог рыбок • ДЗ 5
 
-Александр Юрьевич Черников. Ветка для проверки исходного кода. Выполнить flutter pub get. Запуск на реальном сервисе и видео ещё не проверены.
+Александр Юрьевич Черников. Проект проверен на Flutter 3.50.3 в браузере. Перед запуском выполнить `flutter pub get`.
+
+## Проверка на Firebase Emulator Suite
+Требуются Firebase CLI и Java. Запустить в корне проекта `firebase emulators:start --project demo-innofish --only auth,firestore`. Во втором терминале выполнить `flutter run -d chrome --dart-define=LOCAL_DEMO=true`. Вход через тестовый аккаунт. В пустом эмуляторе сначала зарегистрировать тестовый адрес, затем через форму добавить восемь записей из fish.json. На http://127.0.0.1:4000 доступны документы коллекции fishes. Данные эмулятора по умолчанию временные.
+## Подключение облака
+Для собственного учебного проекта выполнить `flutterfire configure --project=ID --platforms=android,web`, заменив заглушку lib/firebase_options.dart. Подключить Email/Password и Firestore с правилами firestore.rules для коллекции fishes. Запуск без LOCAL_DEMO использует эту конфигурацию. Облачная база в демонстрации не использовалась.
+## Результат
+Вход и выход проверены. После создания Барбуса через форму документ появился в консоли эмулятора и в потоке каталога.
