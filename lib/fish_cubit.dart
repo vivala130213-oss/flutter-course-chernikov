@@ -8,25 +8,44 @@ import 'fish.dart';
 import 'fish_state.dart';
 
 class FishCubit extends Cubit<FishState> {
-  FishCubit() : super(Loading());
-  final catalog = Catalog();
-  StreamSubscription<List<Fish>>? subscription;
+  FishCubit({Catalog? source})
+    : catalog = source ?? Catalog(),
+      super(Loading());
+  final Catalog catalog;
+  StreamSubscription<List<Fish>>? _subscription;
+  int _generation = 0;
+  bool _closing = false;
+
   Future<void> load() async {
+    if (_closing || isClosed) return;
+    final generation = ++_generation;
+    bool active() => !_closing && !isClosed && generation == _generation;
+    void fail(Object error) {
+      if (active())
+        emit(
+          Failed(
+            'Не удалось загрузить каталог. Проверьте подключение и доступ.',
+          ),
+        );
+    }
+
     emit(Loading());
-    await subscription?.cancel();
-    if (isClosed) return;
-    subscription = catalog.watch().listen(
-      (list) => emit(Loaded(list)),
-      onError: (Object e) => emit(
-        Failed('Не удалось загрузить каталог. Проверьте подключение и доступ.'),
-      ),
-    );
+    try {
+      await _subscription?.cancel();
+      if (!active()) return;
+      _subscription = catalog.watch().listen((list) {
+        if (active()) emit(Loaded(list));
+      }, onError: fail);
+    } catch (e) {
+      fail(e);
+    }
   }
 
   Future<void> add(Fish fish) => catalog.add(fish);
   @override
   Future<void> close() async {
-    await subscription?.cancel();
-    await super.close();
+    _closing = true;
+    await _subscription?.cancel();
+    return super.close();
   }
 }
