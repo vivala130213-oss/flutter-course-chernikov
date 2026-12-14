@@ -7,7 +7,12 @@ import 'fish.dart';
 
 class Catalog {
   Uri get url {
-    final u = Uri.parse(const String.fromEnvironment('FISH_API'));
+    final u = Uri.parse(
+      const String.fromEnvironment(
+        'FISH_API',
+        defaultValue: 'https://6ad6a2a2f71f154ac486ec36.mockapi.io/fishes',
+      ),
+    );
     if (u.host.isEmpty ||
         (u.scheme != 'https' && !(u.scheme == 'http' && u.host == '127.0.0.1')))
       throw const FormatException('FISH_API');
