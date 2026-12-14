@@ -3,10 +3,10 @@ class Sight {
   final String title;
   final String description;
   final String imageUrl;
-  bool isLiked;
-  int likeCount;
+  final bool isLiked;
+  final int likeCount;
 
-  Sight({
+  const Sight({
     required this.id,
     required this.title,
     required this.description,
