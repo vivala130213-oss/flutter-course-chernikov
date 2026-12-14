@@ -1,4 +1,10 @@
-
 build/
-
-build/
+.dart_tool/
+.idea/
+*.iml
+.flutter-plugins*
+.firebase/
+firebase-debug.log
+firestore-debug.log
+*-firebase-adminsdk-*.json
+data.json

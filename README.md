@@ -1,17 +1,11 @@
-# flutter_application_1
+# Каталог рыбок • ДЗ 4
 
-A new Flutter project.
+Александр Юрьевич Черников. Проект проверен на Flutter 3.50.3 в браузере. Перед запуском выполнить `flutter pub get`.
 
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Запуск с локальным ресурсом
+В корне проекта в первом терминале запустить `python server.py`. Во втором — `flutter run -d chrome --dart-define=FISH_API=http://127.0.0.1:8134/fishes`.
+Сервер создаёт локальный data.json на основе восьми записей из fish.json. Вводить только учебные данные. Локальная версия предназначена для демонстрации HTTP, не для публикации сервера.
+## Подключение MockAPI
+Создать ресурс fishes с полями title и description типа String и автоматически назначаемым id. Перенести восемь записей из fish.json без id. Передать полный HTTPS-адрес ресурса через FISH_API вместо локального URL.
+## Результат
+В локальной проверке GET вернул восемь записей. POST вернул 201 и созданную запись с id. После выхода из приложения и нового запуска Барбус остался в каталоге. Фильтр показал только выбранную рыбку. Облачный MockAPI не проверялся.
