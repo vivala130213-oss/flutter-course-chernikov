@@ -1,17 +1,17 @@
-# flutter_application_1
+# Каталог рыбок • ДЗ 6
 
-A new Flutter project.
+Александр Юрьевич Черников. Проект проверен на Flutter 3.50.3 в браузере. Перед запуском выполнить `flutter pub get`.
 
-## Getting Started
+## Проверка на Firebase Emulator Suite
+Требуются Firebase CLI и Java. Запустить в корне проекта `firebase emulators:start --project demo-innofish --only auth,firestore`. Во втором терминале выполнить `flutter run -d chrome --dart-define=LOCAL_DEMO=true`. Вход через тестовый аккаунт. В пустом эмуляторе сначала зарегистрировать тестовый адрес, затем через форму добавить восемь записей из fish.json. На http://127.0.0.1:4000 доступны документы коллекции fishes. Данные эмулятора по умолчанию временные.
+## Подключение облака
+Для собственного учебного проекта выполнить `flutterfire configure --project=ID --platforms=android,web`, заменив заглушку lib/firebase_options.dart. Подключить Email/Password и Firestore с правилами firestore.rules для коллекции fishes. Запуск без LOCAL_DEMO использует эту конфигурацию. Облачная база в демонстрации не использовалась.
+## Результат
+FishCubit подписывается на коллекцию. Новая запись появилась без ручного обновления. В тестовой базе временный запрет чтения вызвал состояние ошибки. После восстановления правил кнопка «Обновить» вернула каталог с добавленной записью.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Локальный запуск на эмуляторе Android
+Запустите Firebase Emulator Suite на компьютере. В отдельном терминале выполните
+    flutter run --dart-define=LOCAL_DEMO=true --dart-define=EMULATOR_HOST=10.0.2.2
+Для заполнения локального каталога из fish.json выполните на компьютере
+    python seed_local.py
+Сценарий добавит недостающие карточки с фиксированными ID только в пустой учебный эмулятор или продолжит прерванное заполнение. Для проверки добавления из приложения используйте пустой эмулятор без сценария.
