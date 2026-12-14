@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/sight.dart';
 import '../widgets/catalog_card.dart';
 
@@ -10,70 +11,118 @@ class CatalogScreen extends StatefulWidget {
 }
 
 class _CatalogScreenState extends State<CatalogScreen> {
-  final List<Sight> _sights = [
+  static const items = <Sight>[
     Sight(
       id: '1',
       title: 'Гуппи',
-      description: 'Неприхотливая и яркая живородящая рыбка для любого аквариума.',
+      description: 'Яркая живородящая рыбка',
       imageUrl: 'assets/images/istockphoto-178152778-612x612.jpg',
-      likeCount: 15,
+      likeCount: 0,
     ),
     Sight(
       id: '2',
       title: 'Скалярия',
-      description: 'Грациозная рыбка-ангел с красивыми плавниками и спокойным нравом.',
+      description: 'Высокое тело и длинные плавники',
       imageUrl: 'assets/images/istockphoto-178152778-612x612.jpg',
-      likeCount: 24,
+      likeCount: 0,
     ),
     Sight(
       id: '3',
       title: 'Золотая рыбка',
-      description: 'Классическая обитательница аквариумов с роскошным хвостом.',
+      description: 'Декоративная форма карася',
       imageUrl: 'assets/images/istockphoto-178152778-612x612.jpg',
-      likeCount: 31,
+      likeCount: 0,
+    ),
+    Sight(
+      id: '4',
+      title: 'Неон',
+      description: 'Голубая полоса вдоль тела',
+      imageUrl: 'assets/images/istockphoto-178152778-612x612.jpg',
+      likeCount: 0,
+    ),
+    Sight(
+      id: '5',
+      title: 'Петушок',
+      description: 'Лабиринтовая рыбка',
+      imageUrl: 'assets/images/istockphoto-178152778-612x612.jpg',
+      likeCount: 0,
+    ),
+    Sight(
+      id: '6',
+      title: 'Коридорас',
+      description: 'Донный сомик с усиками',
+      imageUrl: 'assets/images/istockphoto-178152778-612x612.jpg',
+      likeCount: 0,
+    ),
+    Sight(
+      id: '7',
+      title: 'Данио-рерио',
+      description: 'Стройное полосатое тело',
+      imageUrl: 'assets/images/istockphoto-178152778-612x612.jpg',
+      likeCount: 0,
+    ),
+    Sight(
+      id: '8',
+      title: 'Меченосец',
+      description: 'У самца удлинён нижний луч хвоста',
+      imageUrl: 'assets/images/istockphoto-178152778-612x612.jpg',
+      likeCount: 0,
     ),
   ];
+  final liked = <String>{};
+  bool only = false;
 
-  void _toggleLike(String id) {
+  void toggle(Sight item) {
     setState(() {
-      final sight = _sights.firstWhere((s) => s.id == id);
-      sight.isLiked = !sight.isLiked;
-      if (sight.isLiked) {
-        sight.likeCount++;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('В избранное добавлено: ${sight.title}'),
-            duration: const Duration(seconds: 2),
-          ),
-        );
-      } else {
-        sight.likeCount--;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Удалено из избранного: ${sight.title}'),
-            duration: const Duration(seconds: 2),
-          ),
-        );
-      }
+      if (!liked.add(item.id)) liked.remove(item.id);
     });
+    final message = liked.contains(item.id)
+        ? 'В избранное добавлено: '
+        : 'Удалено из избранного: ';
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message + item.title)));
   }
 
   @override
   Widget build(BuildContext context) {
+    final visible = only
+        ? items.where((s) => liked.contains(s.id)).toList()
+        : items;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Каталог рыбок'),
-        centerTitle: true,
-      ),
-      body: ListView.builder(
-        itemCount: _sights.length,
-        itemBuilder: (context, index) {
-          final sight = _sights[index];
-          return CatalogCard(
-            sight: sight,
-            onLikePressed: () => _toggleLike(sight.id),
-          );
-        },
+      appBar: AppBar(title: const Text('Каталог рыбок')),
+      body: Column(
+        children: [
+          SwitchListTile(
+            title: const Text('Только избранные'),
+            subtitle: Text('В избранном: ' + liked.length.toString()),
+            value: only,
+            onChanged: (v) => setState(() => only = v),
+          ),
+          Expanded(
+            child: visible.isEmpty
+                ? const Center(child: Text('В избранном пока пусто'))
+                : ListView.builder(
+                    itemCount: visible.length,
+                    itemBuilder: (context, index) {
+                      final item = visible[index];
+                      final active = liked.contains(item.id);
+                      return CatalogCard(
+                        key: ValueKey(item.id),
+                        sight: Sight(
+                          id: item.id,
+                          title: item.title,
+                          description: item.description,
+                          imageUrl: item.imageUrl,
+                          isLiked: active,
+                          likeCount: active ? 1 : 0,
+                        ),
+                        onLikePressed: () => toggle(item),
+                      );
+                    },
+                  ),
+          ),
+        ],
       ),
     );
   }
