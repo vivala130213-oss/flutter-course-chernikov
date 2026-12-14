@@ -16,6 +16,10 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
     if (const bool.fromEnvironment('LOCAL_DEMO')) {
+      const host = String.fromEnvironment(
+        'EMULATOR_HOST',
+        defaultValue: '127.0.0.1',
+      );
       await Firebase.initializeApp(
         options: const FirebaseOptions(
           apiKey: 'demo-only',
@@ -24,8 +28,8 @@ Future<void> main() async {
           projectId: 'demo-innofish',
         ),
       );
-      await FirebaseAuth.instance.useAuthEmulator('127.0.0.1', 9099);
-      FirebaseFirestore.instance.useFirestoreEmulator('127.0.0.1', 8080);
+      await FirebaseAuth.instance.useAuthEmulator(host, 9099);
+      FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
     } else {
       await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform,
